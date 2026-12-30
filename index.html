@@ -395,12 +395,40 @@
   .modal-msg { font-size:0.84rem; margin:4px 0 8px; min-height:1.1em; color:var(--amber); }
   .modal-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .modal-actions .btn-primary { background:var(--accent); color:#0b1120; border-color:var(--accent); font-weight:700; }
+  .tab-bar { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; padding-top:8px; border-top:1px solid var(--border); }
+  .tab-btn { flex:1; min-width:120px; border:1px solid var(--border); background:var(--surface2); color:var(--text); border-radius:9px; padding:7px 10px; font-size:0.84rem; font-weight:600; cursor:pointer; transition:all .15s; text-align:center; }
+  .tab-btn:hover { border-color:var(--accent); }
+  .tab-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); font-weight:700; }
+  .an-header { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px; }
+  .an-sub { font-size:0.82rem; color:var(--muted); font-weight:400; }
+  .an-stats { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .gen-pills { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:2px; }
+  .gen-pill { border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:99px; padding:4px 11px; font-size:0.8rem; font-weight:600; cursor:pointer; }
+  .gen-pill.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  .an-chk { display:inline-flex; align-items:center; gap:5px; font-size:0.8rem; color:var(--muted); margin-left:auto; cursor:pointer; }
+  .an-sec { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px; }
+  .an-sec-head { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .an-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .an-table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  .an-table th { text-align:left; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted); padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  .an-table td { padding:6px 8px; border-bottom:1px solid rgba(148,163,184,0.12); vertical-align:middle; }
+  .an-table tr:last-child td { border-bottom:none; }
+  .an-table tr:hover td { background:rgba(148,163,184,0.06); }
+  .an-mono { font-family:ui-monospace,Menlo,monospace; font-size:0.82em; color:var(--muted); white-space:nowrap; }
+  .an-muted { color:var(--muted); font-size:0.8em; }
+  .iv-pill { display:inline-block; font-family:ui-monospace,Menlo,monospace; font-weight:700; padding:2px 7px; border-radius:6px; font-size:0.82em; white-space:nowrap; }
+  .iv-crit { background:rgba(239,68,68,0.22); color:#f87171; }
+  .iv-mid { background:rgba(245,158,11,0.22); color:#fbbf24; }
+  .iv-ok { background:rgba(56,189,248,0.18); color:#38bdf8; }
+  body.light .iv-crit { color:#b91c1c; }
+  body.light .iv-mid { color:#b45309; }
+  body.light .iv-ok { color:#0369a1; }
 </style>
 </head>
 <body>
 <header>
   <div class="top-row">
-    <h1>📦 Limpieza Cuenta 1 (#1–#386) <span class="badge-ok" style="font-size:0.72em;vertical-align:middle">v6.4 · 30/12 · #1–#251 ✓ · Hoenn → · ☁️ Sync</span></h1>
+    <h1>📦 Limpieza Cuenta 1 (#1–#386) <span class="badge-ok" style="font-size:0.72em;vertical-align:middle">v7.0 · 30/12 · #1–#325 ✓ · +2 Pestañas · ☁️ Sync</span></h1>
     <div class="progress-wrap">
       <div class="bar"><div class="bar-fill" id="barFill"></div></div>
       <span id="progText">0 / 16 bloques</span>
@@ -415,9 +443,15 @@
     <button type="button" class="btn" onclick="toggleTheme()">☀️</button>
     <button type="button" class="btn sync-btn" id="btnSync" onclick="openSyncModal()" title="Sincronización en la nube">☁️ ...</button>
   </div>
+  <div class="tab-bar">
+    <button type="button" class="tab-btn active" data-tab="limpieza" onclick="switchTab('limpieza')">📦 Limpieza (#1–#386)</button>
+    <button type="button" class="tab-btn" data-tab="under90" onclick="switchTab('under90')">🎯 Prioridad &lt;90%</button>
+    <button type="button" class="tab-btn" data-tab="pre2fin" onclick="switchTab('pre2fin')">📈 Pre-evo → Final</button>
+  </div>
 </header>
 
 <div class="container">
+<div id="tab-limpieza" class="tab-panel">
   <div class="notes-box">
 <p><strong>Corrección importante detectada en Hoenn (<code>#362 Glalie</code>):</strong></p>
 <p>- <strong class='code-wrap'><code>#362 Glalie ♂ (PC 1079, 35.6%)</code></strong> salía por error en el listado <span class="tag tag-tx">tx</span> del informe de Hoenn porque Calcy IV lo tenía sin valorar (<code>33.7%</code>) en <code>c1_shiny.csv</code>. <strong>¡ES SHINY! NO BORRAR</strong> — conservar y añadir <strong class='code-wrap'><span class='tag tag-mega'>#MNEW</span></strong>.</p>
@@ -3723,7 +3757,7 @@
     </ul>
   </div></details>
 <h2 class='region-title' id='reg-hoenn'>HOENN <span>#252–#386</span></h2>
-<details class='block' id='block-11' data-region='HOENN' data-block='11' open>
+<details class='block' id='block-11' data-region='HOENN' data-block='11'>
   <summary class='block-header'>
     <label class='block-check-wrap' onclick='event.stopPropagation()'>
       <input type='checkbox' class='block-cb' data-key='blk_11'>
@@ -3736,11 +3770,11 @@
     <button type='button' class='copy-btn' data-filter='252-275&amp;!disfraz' onclick='copyFilter(event, this)'>📋 252-275&amp;!disfraz</button>
   </summary>
   <div class='block-body'>
-    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>22 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>20 / 26</strong> especies con cambios.</div>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>24 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>20 / 26</strong> especies con cambios.</div>
     <ul class='species-list'>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_252_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_252_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#252 Treecko</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3750,7 +3784,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_253_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_253_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#253 Grovyle</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3760,7 +3794,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_254_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_254_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#254 Sceptile</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -3770,7 +3804,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_255_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_255_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#255 Torchic</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>7 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -3787,12 +3821,12 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_256_normal' data-block='11'>
-          <span class='sp-text'><strong><code>#256 Combusken</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_256_normal' data-block='11' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#256 Combusken</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 924</span><span class='mon-meta'>♀ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 920</span><span class='mon-meta'>♂ 66.7%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXL/familia: #Evol a Blaziken XXL</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 920</span><span class='mon-meta'>♂ 66.7%</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXL/familia: #Evol a Blaziken XXL · <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 745</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
           <li class='mon-row k-warn'><span class='mon-pc'>PC 387</span><span class='mon-meta'>♂ 53.3%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXS/familia: #Evol a Blaziken XXS</span></li>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 327</span><span class='mon-meta'>♀ 33.3%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='tag tag-evol'>#Evol</span> Evol + purificar + tx (faltan Combusken Pur + #257 Blaziken Osc y Pur)</span></li>
@@ -3800,7 +3834,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_257_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_257_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#257 Blaziken</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3810,7 +3844,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_258_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_258_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#258 Mudkip</code></strong> <span class='badge-del'>5 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -3824,7 +3858,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_259_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_259_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#259 Marshtomp</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -3833,7 +3867,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_260_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_260_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#260 Swampert</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -3844,8 +3878,8 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_261_normal' data-block='11'>
-          <span class='sp-text'><strong><code>#261 Poochyena</code></strong> <span class='badge-del'>5 tx</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_261_normal' data-block='11' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#261 Poochyena</code></strong> <span class='badge-del'>6 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 445</span><span class='mon-meta'>♂ 73.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
@@ -3854,12 +3888,12 @@
           <li class='mon-row k-edit'><span class='mon-pc'>PC 277</span><span class='mon-meta'>♂ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 233</span><span class='mon-meta'>♂ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 65</span><span class='mon-meta'>♂ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 41</span><span class='mon-meta'>♀ 33.3%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXL/familia: comparar tama&#241;o con Mightyena XXL (PC 614) — si mejora (amarillo) #Evol y Mightyena tx; si no, tx</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 41</span><span class='mon-meta'>♀ 33.3%</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXL/familia: comparar tama&#241;o con Mightyena XXL (PC 614) — si mejora (amarillo) #Evol y Mightyena tx; si no, tx · <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_262_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_262_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#262 Mightyena</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3869,7 +3903,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_263_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_263_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#263 Zigzagoon</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -3879,7 +3913,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_263_galar' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_263_galar' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#263 Zigzagoon Galar</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -3891,7 +3925,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_264_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_264_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#264 Linoone</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3900,7 +3934,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_264_galar' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_264_galar' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#264 Linoone Galar</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3909,7 +3943,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_265_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_265_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#265 Wurmple</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3918,7 +3952,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_266_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_266_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#266 Silcoon</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3927,7 +3961,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_267_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_267_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#267 Beautifly</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3938,7 +3972,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_268_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_268_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#268 Cascoon</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3947,7 +3981,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_269_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_269_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#269 Dustox</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3957,7 +3991,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_270_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_270_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#270 Lotad</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -3967,7 +4001,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_271_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_271_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#271 Lombre</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -3977,7 +4011,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_272_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_272_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#272 Ludicolo</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -3987,7 +4021,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_273_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_273_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#273 Seedot</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -3996,7 +4030,7 @@
       </li>
       <li class='sp-item' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_274_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_274_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#274 Nuzleaf</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4007,7 +4041,7 @@
       </li>
       <li class='sp-item is-zero' data-block='11'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_275_normal' data-block='11'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_275_normal' data-block='11' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#275 Shiftry</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4030,11 +4064,11 @@
     <button type='button' class='copy-btn' data-filter='276-300&amp;!disfraz' onclick='copyFilter(event, this)'>📋 276-300&amp;!disfraz</button>
   </summary>
   <div class='block-body'>
-    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>36 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>18 / 25</strong> especies con cambios.</div>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>41 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>18 / 25</strong> especies con cambios.</div>
     <ul class='species-list'>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_276_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_276_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#276 Taillow</code></strong> <span class='badge-del'>5 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4048,7 +4082,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_277_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_277_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#277 Swellow</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4057,7 +4091,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_278_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_278_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#278 Wingull</code></strong> <span class='badge-del'>6 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4073,7 +4107,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_279_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_279_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#279 Pelipper</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4082,27 +4116,27 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_280_normal' data-block='12'>
-          <span class='sp-text'><strong><code>#280 Ralts</code></strong> <span class='badge-del'>6 tx</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_280_normal' data-block='12' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#280 Ralts</code></strong> <span class='badge-del'>11 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 416</span><span class='mon-meta'>♀ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 315</span><span class='mon-meta'>♂ 46.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 300</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong> · añadir <span class='tag tag-best'>#BEST</span> · <strong>quitar <span class='tag tag-dmax'>#DMAX</span></strong> <em>(se queda por otro motivo)</em></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 299</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 299</span><span class='mon-meta'>♀ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 291</span><span class='mon-meta'>♂ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 283</span><span class='mon-meta'>♀ 77.8%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 279</span><span class='mon-meta'>♂ 71.1%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 283</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 279</span><span class='mon-meta'>♂ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 275</span><span class='mon-meta'>♀ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 255</span><span class='mon-meta'>♂ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 221</span><span class='mon-meta'>♀ 84.4%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 221</span><span class='mon-meta'>♀ 84.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 219</span><span class='mon-meta'>♀ 86.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 216</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 216</span><span class='mon-meta'>♀ 82.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_281_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_281_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#281 Kirlia</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4114,11 +4148,11 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_282_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_282_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#282 Gardevoir</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 1742</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> · <span class='tag tag-mega'>#MNEW</span>: a&#241;adir #MNEW (nuevo Mega titular; Gardevoir 1304 pasa a #M2)</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1742</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-mega'>MEGA</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> · <span class='tag tag-mega'>#MNEW</span>: Mega ya hecha ✓ (pasa a #MEGA; Gardevoir 1304 pasa a #M2)</span></li>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 1304</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-mega'>MEGA</span> <span>→ <span class='tag tag-mega'>#M2</span>: pasar Mega a #M2 (superada por Gardevoir 91.1% DMAX)</span></li>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 1113</span><span class='mon-meta'>♀ 77.8%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 476</span><span class='mon-meta'>♂ 48.9%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
@@ -4126,7 +4160,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_283_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_283_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#283 Surskit</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4136,7 +4170,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_284_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_284_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#284 Masquerain</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4145,7 +4179,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_285_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_285_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#285 Shroomish</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4157,7 +4191,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_286_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_286_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#286 Breloom</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4167,7 +4201,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_287_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_287_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#287 Slakoth</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4177,7 +4211,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_288_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_288_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#288 Vigoroth</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4187,7 +4221,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_289_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_289_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#289 Slaking</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4197,7 +4231,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_290_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_290_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#290 Nincada</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4206,7 +4240,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_291_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_291_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#291 Ninjask</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4215,7 +4249,7 @@
       </li>
       <li class='sp-item is-zero' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_292_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_292_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#292 Shedinja</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4224,7 +4258,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_293_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_293_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#293 Whismur</code></strong> <span class='badge-del'>9 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4242,7 +4276,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_294_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_294_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#294 Loudred</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4251,7 +4285,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_295_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_295_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#295 Exploud</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4260,7 +4294,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_296_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_296_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#296 Makuhita</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4272,7 +4306,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_297_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_297_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#297 Hariyama</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4281,7 +4315,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_298_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_298_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#298 Azurill</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4290,7 +4324,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_299_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_299_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#299 Nosepass</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4303,7 +4337,7 @@
       </li>
       <li class='sp-item' data-block='12'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_300_normal' data-block='12'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_300_normal' data-block='12' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#300 Skitty</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4325,11 +4359,11 @@
     <button type='button' class='copy-btn' data-filter='301-325&amp;!disfraz' onclick='copyFilter(event, this)'>📋 301-325&amp;!disfraz</button>
   </summary>
   <div class='block-body'>
-    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>26 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>16 / 25</strong> especies con cambios.</div>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>27 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>16 / 25</strong> especies con cambios.</div>
     <ul class='species-list'>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_301_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_301_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#301 Delcatty</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4338,7 +4372,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_302_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_302_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#302 Sableye</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4348,7 +4382,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_303_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_303_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#303 Mawile</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4359,7 +4393,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_304_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_304_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#304 Aron</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4369,7 +4403,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_305_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_305_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#305 Lairon</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4378,7 +4412,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_306_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_306_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#306 Aggron</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4391,7 +4425,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_307_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_307_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#307 Meditite</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4404,7 +4438,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_308_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_308_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#308 Medicham</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4415,7 +4449,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_309_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_309_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#309 Electrike</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4425,7 +4459,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_310_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_310_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#310 Manectric</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4435,7 +4469,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_311_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_311_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#311 Plusle</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4446,7 +4480,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_312_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_312_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#312 Minun</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4460,7 +4494,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_313_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_313_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#313 Volbeat</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4470,7 +4504,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_314_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_314_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#314 Illumise</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4479,7 +4513,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_315_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_315_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#315 Roselia</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4492,7 +4526,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_316_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_316_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#316 Gulpin</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4503,7 +4537,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_317_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_317_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#317 Swalot</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4515,7 +4549,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_318_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_318_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#318 Carvanha</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4524,7 +4558,7 @@
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_319_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_319_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#319 Sharpedo</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4534,8 +4568,8 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_320_normal' data-block='13'>
-          <span class='sp-text'><strong><code>#320 Wailmer</code></strong> <span class='badge-del'>3 tx</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_320_normal' data-block='13' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#320 Wailmer</code></strong> <span class='badge-del'>4 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 1154</span><span class='mon-meta'>♀ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
@@ -4543,13 +4577,13 @@
           <li class='mon-row k-edit'><span class='mon-pc'>PC 822</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='tag tag-evol'>#Evol</span> Evolucionar a Wailord DMAX</span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 706</span><span class='mon-meta'>♂ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 627</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 19</span><span class='mon-meta'>♀ 73.3%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXS/familia: #Evol a Wailord XXS</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 19</span><span class='mon-meta'>♀ 73.3%</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXS/familia: #Evol a Wailord XXS · <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
         <div class='sp-note'><em>(No escaneado pero protegido: <code>Wailmer PC 751, 60.0% XXL</code> → regla 1 XXL/familia: <span class='tag tag-evol'>#Evol</span> a Wailord XXL)</em></div>
       </li>
       <li class='sp-item is-zero' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_321_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_321_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#321 Wailord</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4558,7 +4592,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_322_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_322_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#322 Numel</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>10 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4579,12 +4613,12 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_323_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_323_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#323 Camerupt</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 1539</span><span class='mon-meta'>♀ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span> · <span class='tag tag-mega'>#MNEW</span>: a&#241;adir #MNEW (mejor global = nuevo Mega titular; Camerupt 1222 pasa a #M2)</span></li>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 1222</span><span class='mon-meta'>♂ 86.7%</span> <span class='tag tag-mega'>MEGA</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span> · <span class='tag tag-mega'>#M2</span>: pasar Mega a #M2 (superado por Camerupt ♀ 88.9%)</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1539</span><span class='mon-meta'>♀ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1222</span><span class='mon-meta'>♂ 86.7%</span> <span class='tag tag-mega'>MEGA</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 1201</span><span class='mon-meta'>♂ 20%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 768</span><span class='mon-meta'>♀ 62.2%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 93</span><span class='mon-meta'>♂ 75.6%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
@@ -4592,7 +4626,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_324_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_324_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#324 Torkoal</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4602,7 +4636,7 @@
       </li>
       <li class='sp-item' data-block='13'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_325_normal' data-block='13'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_325_normal' data-block='13' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#325 Spoink</code></strong> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4614,7 +4648,7 @@
       </li>
     </ul>
   </div></details>
-<details class='block' id='block-14' data-region='HOENN' data-block='14'>
+<details class='block' id='block-14' data-region='HOENN' data-block='14' open>
   <summary class='block-header'>
     <label class='block-check-wrap' onclick='event.stopPropagation()'>
       <input type='checkbox' class='block-cb' data-key='blk_14'>
@@ -5329,6 +5363,253 @@
       </li>
     </ul>
   </div></details>
+</div><!-- /#tab-limpieza -->
+<div id='tab-under90' class='tab-panel hidden'>
+  <div class='an-header'>
+    <div><strong>🎯 Prioridad de captura — BEST &lt; 90% IV</strong> <span class='an-sub'>(Kanto + Johto cerrados · ordenado de menor a mayor IV · excluye #Evol salientes)</span></div>
+    <div class='an-stats'>
+      <span class='badge-del'>&lt;60%: 3</span>
+      <span class='badge-warn'>60–79%: 23</span>
+      <span class='tag tag-blue'>80–89%: 130</span>
+      <span class='badge-ok'>Total: 156</span>
+    </div>
+    <div class='gen-pills' data-group='under90'>
+      <button type='button' class='gen-pill active' onclick="filterGen('under90','ALL',this)">Todas (156)</button>
+      <button type='button' class='gen-pill' onclick="filterGen('under90','KANTO',this)">Kanto (84)</button>
+      <button type='button' class='gen-pill' onclick="filterGen('under90','JOHTO',this)">Johto (72)</button>
+      <label class='an-chk'><input type='checkbox' id='chkHideIncU90' onchange='applyTabFilters()'> Ocultar si ya hay #Evol ≥90%</label>
+    </div>
+  </div>
+  <section class='an-sec' data-tabsec='under90' data-gen='KANTO'>
+    <div class='an-sec-head'>
+      <h2 class='region-title' style='margin:0;border:none;padding:0'>KANTO <span>#1–#151 · 84 huecos &lt;90%</span></h2>
+      <button type='button' class='copy-btn' data-filter='144,61,60,118,128,45,80,79' onclick='copyFilter(event, this)'>📋 Copiar prioridad &lt;80% (8 esp.)</button>
+    </div>
+    <div class='an-table-wrap'><table class='an-table'><thead><tr><th>Especie</th><th>Gén.</th><th>BEST IV</th><th>PC</th><th>Estado / Nota</th></tr></thead><tbody>
+      <tr class='an-row' data-inc90='0'><td><code>#144</code> <strong>Articuno Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-crit'>42,2%</span></td><td class='an-mono'>951</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#61</code> <strong>Poliwhirl</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>62,2%</span></td><td class='an-mono'>607</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#60</code> <strong>Poliwag</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>68,9%</span></td><td class='an-mono'>102</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#118</code> <strong>Goldeen</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>73,3%</span></td><td class='an-mono'>535</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#128</code> <strong>Tauros Ardiente</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>73,3%</span></td><td class='an-mono'>1567</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#45</code> <strong>Vileplume</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>75,6%</span></td><td class='an-mono'>2049</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#80</code> <strong>Slowbro Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>815</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#128</code> <strong>Tauros</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>1090</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#79</code> <strong>Slowpoke Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>78,7%</span></td><td class='an-mono'>496</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#41</code> <strong>Zubat</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>269</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#44</code> <strong>Gloom</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>929</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#84</code> <strong>Doduo</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>490</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#119</code> <strong>Seaking</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>901</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#79</code> <strong>Slowpoke</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>81,3%</span></td><td class='an-mono'>501</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#26</code> <strong>Raichu Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>953</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#27</code> <strong>Sandshrew</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>525</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#28</code> <strong>Sandslash</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1988</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#62</code> <strong>Poliwrath</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1222</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#64</code> <strong>Kadabra</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1255</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#78</code> <strong>Rapidash</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1038</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#88</code> <strong>Grimer</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1235</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#97</code> <strong>Hypno</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>817</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#128</code> <strong>Tauros Combatiente</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1589</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#137</code> <strong>Porygon</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>753</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#3</code> <strong>Venusaur</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>1521</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#25</code> <strong>Pikachu</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>514</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#29</code> <strong>Nidoran♀</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>335</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#41</code> <strong>Zubat</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>202</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#43</code> <strong>Oddish</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>403</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#44</code> <strong>Gloom</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>799</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#83</code> <strong>Farfetch'd Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>931</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#90</code> <strong>Shellder</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>446</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#91</code> <strong>Cloyster</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>1925</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#96</code> <strong>Drowzee</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>888</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#108</code> <strong>Lickitung</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>782</td><td></td></tr>
+      <tr class='an-row' data-inc90='1'><td><code>#130</code> <strong>Gyarados</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>2380</td><td><span class='badge-rescue'>⏳ Magikarp 112 (95,6% #Evol)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#132</code> <strong>Ditto</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>341</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#145</code> <strong>Zapdos</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>1978</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#19</code> <strong>Rattata</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>446</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#20</code> <strong>Raticate</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1255</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#42</code> <strong>Golbat</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>554</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#45</code> <strong>Vileplume</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>2014</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#46</code> <strong>Paras</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>586</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#50</code> <strong>Diglett Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>280</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#51</code> <strong>Dugtrio Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1056</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#56</code> <strong>Mankey</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>487</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#57</code> <strong>Primeape</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>963</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#65</code> <strong>Alakazam</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>943</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#74</code> <strong>Geodude</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>578</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#83</code> <strong>Farfetch'd</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>519</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#84</code> <strong>Doduo</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>499</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#85</code> <strong>Dodrio</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>660</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#86</code> <strong>Seel</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>832</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#88</code> <strong>Grimer Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>763</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#93</code> <strong>Haunter</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>821</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#97</code> <strong>Hypno</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>338</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#105</code> <strong>Marowak Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1012</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#123</code> <strong>Scyther</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1137</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#133</code> <strong>Eevee</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>587</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#151</code> <strong>Mew</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1878</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#13</code> <strong>Weedle</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>19</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#14</code> <strong>Kakuna</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>309</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#19</code> <strong>Rattata</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>117</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#30</code> <strong>Nidorina</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>173</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#32</code> <strong>Nidoran♂</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>695</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#34</code> <strong>Nidoking</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1801</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#47</code> <strong>Parasect</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>882</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#54</code> <strong>Psyduck</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>308</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#58</code> <strong>Growlithe</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>687</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#58</code> <strong>Growlithe Hisui</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>553</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#63</code> <strong>Abra</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>748</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#72</code> <strong>Tentacool</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>257</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#73</code> <strong>Tentacruel</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>104</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#89</code> <strong>Muk Alola</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1949</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#94</code> <strong>Gengar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1619</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#95</code> <strong>Onix</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>807</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#101</code> <strong>Electrode</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>883</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#107</code> <strong>Hitmonchan</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>982</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#115</code> <strong>Kangaskhan</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1536</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#116</code> <strong>Horsea</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>443</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#120</code> <strong>Staryu</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>647</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#136</code> <strong>Flareon</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1281</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#147</code> <strong>Dratini</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>560</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#148</code> <strong>Dragonair</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>994</td><td></td></tr>
+    </tbody></table></div>
+  </section>
+  <section class='an-sec' data-tabsec='under90' data-gen='JOHTO'>
+    <div class='an-sec-head'>
+      <h2 class='region-title' style='margin:0;border:none;padding:0'>JOHTO <span>#152–#251 · 72 huecos &lt;90%</span></h2>
+      <button type='button' class='copy-btn' data-filter='217,157,186,198,209,220,194,167,214,190,206,207,208' onclick='copyFilter(event, this)'>📋 Copiar prioridad &lt;80% (13 esp.)</button>
+    </div>
+    <div class='an-table-wrap'><table class='an-table'><thead><tr><th>Especie</th><th>Gén.</th><th>BEST IV</th><th>PC</th><th>Estado / Nota</th></tr></thead><tbody>
+      <tr class='an-row' data-inc90='1'><td><code>#154</code> <strong>Meganium</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-crit'>FALTA</span></td><td class='an-mono'>—</td><td><span class='badge-rescue'>⏳ Bayleef 781 (95,6% #Evol)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#217</code> <strong>Ursaring</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-crit'>26,7%</span></td><td class='an-mono'>1135</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#157</code> <strong>Typhlosion Hisui</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>66,7%</span></td><td class='an-mono'>1632</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#186</code> <strong>Politoed</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>68,9%</span></td><td class='an-mono'>240</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#198</code> <strong>Murkrow</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>68,9%</span></td><td class='an-mono'>975</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#209</code> <strong>Snubbull</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>71,1%</span></td><td class='an-mono'>691</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#220</code> <strong>Swinub</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>71,1%</span></td><td class='an-mono'>292</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#194</code> <strong>Wooper</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>73,3%</span></td><td class='an-mono'>26</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#167</code> <strong>Spinarak</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>75,6%</span></td><td class='an-mono'>477</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#214</code> <strong>Heracross</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>75,6%</span></td><td class='an-mono'>1710</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#186</code> <strong>Politoed</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>1012</td><td><span class='badge-rescue'>⏳ Poliwag 269 (86,7% #EvObj)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#190</code> <strong>Aipom</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>733</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#206</code> <strong>Dunsparce</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>693</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#207</code> <strong>Gligar</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>1063</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#207</code> <strong>Gligar</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>1423</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#208</code> <strong>Steelix</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>1001</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#217</code> <strong>Ursaring</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-mid'>77,8%</span></td><td class='an-mono'>2207</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#166</code> <strong>Ledian</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>860</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#168</code> <strong>Ariados</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>730</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#178</code> <strong>Xatu</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>1929</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#193</code> <strong>Yanma</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>147</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#203</code> <strong>Girafarig</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>848</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#205</code> <strong>Forretress</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>1963</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#223</code> <strong>Remoraid</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>370</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#232</code> <strong>Donphan</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>80,0%</span></td><td class='an-mono'>1256</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#156</code> <strong>Quilava</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>998</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#165</code> <strong>Ledyba</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>179</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#174</code> <strong>Igglybuff</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>281</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#191</code> <strong>Sunkern</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>156</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#197</code> <strong>Umbreon</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>1176</td><td><span class='badge-rescue'>⏳ Eevee 445 (86,7% DMAX)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#231</code> <strong>Phanpy</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>82,2%</span></td><td class='an-mono'>432</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#161</code> <strong>Sentret</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>409</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#177</code> <strong>Natu</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>729</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#179</code> <strong>Mareep</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>436</td><td></td></tr>
+      <tr class='an-row' data-inc90='1'><td><code>#183</code> <strong>Marill</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>213</td><td><span class='badge-rescue'>⏳ Azurill 202 (93,3% #Evol)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#185</code> <strong>Sudowoodo</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>901</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#196</code> <strong>Espeon</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>1326</td><td><span class='badge-rescue'>⏳ Eevee 451 (88,9% DMAX)</span></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#204</code> <strong>Pineco</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>363</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#221</code> <strong>Piloswine</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>978</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#235</code> <strong>Smeargle</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>84,4%</span></td><td class='an-mono'>250</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#165</code> <strong>Ledyba</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>447</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#170</code> <strong>Chinchou</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>653</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#180</code> <strong>Flaaffy</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>635</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#192</code> <strong>Sunflora</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>900</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#194</code> <strong>Wooper Paldea</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>323</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#194</code> <strong>Wooper</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>46</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#199</code> <strong>Slowking</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1074</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#203</code> <strong>Girafarig</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1249</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#208</code> <strong>Steelix</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1348</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#214</code> <strong>Heracross</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1740</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#216</code> <strong>Teddiursa</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>554</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#222</code> <strong>Corsola Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>833</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#233</code> <strong>Porygon2</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>1367</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#249</code> <strong>Lugia</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>86,7%</span></td><td class='an-mono'>2620</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#155</code> <strong>Cyndaquil</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>542</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#157</code> <strong>Typhlosion</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1630</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#162</code> <strong>Furret</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>738</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#181</code> <strong>Ampharos</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1594</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#182</code> <strong>Bellossom</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1791</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#190</code> <strong>Aipom</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>755</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#198</code> <strong>Murkrow</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>957</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#199</code> <strong>Slowking Galar</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1148</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#200</code> <strong>Misdreavus</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1076</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#212</code> <strong>Scizor</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1267</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#215</code> <strong>Sneasel</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>857</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#215</code> <strong>Sneasel</strong></td><td><span class='tag tag-xy'>♂ XY</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>862</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#218</code> <strong>Slugma</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>376</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#219</code> <strong>Magcargo</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>959</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#228</code> <strong>Houndour</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>652</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#229</code> <strong>Houndoom</strong></td><td><span class='tag tag-xx'>♀ XX</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>1481</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#236</code> <strong>Tyrogue</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>270</td><td></td></tr>
+      <tr class='an-row' data-inc90='0'><td><code>#237</code> <strong>Hitmontop</strong></td><td><span class='an-muted'>—</span></td><td><span class='iv-pill iv-ok'>88,9%</span></td><td class='an-mono'>602</td><td></td></tr>
+    </tbody></table></div>
+  </section>
+</div>
+<div id='tab-pre2fin' class='tab-panel hidden'>
+  <div class='an-header'>
+    <div><strong>📈 Mejoras Pre-evolución → Evolución final</strong> <span class='an-sub'>(Kanto + Johto cerrados · ordenado de mayor a menor diferencia +Δ IV%)</span></div>
+    <div class='an-stats'>
+      <span class='badge-warn'>Salto ≥6% pendiente: 2</span>
+      <span class='badge-ok'>Total oportunidades: 27</span>
+    </div>
+    <div class='gen-pills' data-group='pre2fin'>
+      <button type='button' class='gen-pill active' onclick="filterGen('pre2fin','ALL',this)">Todas (27)</button>
+      <button type='button' class='gen-pill' onclick="filterGen('pre2fin','KANTO',this)">Kanto (16)</button>
+      <button type='button' class='gen-pill' onclick="filterGen('pre2fin','JOHTO',this)">Johto (11)</button>
+      <label class='an-chk'><input type='checkbox' id='chkHideCovered' checked onchange='applyTabFilters()'> Ocultar ya cubiertas por #Evol</label>
+    </div>
+  </div>
+  <section class='an-sec' data-tabsec='pre2fin' data-gen='KANTO'>
+    <div class='an-sec-head'>
+      <h2 class='region-title' style='margin:0;border:none;padding:0'>KANTO <span>#1–#151 · 16 pares Pre-evo &gt; Final</span></h2>
+    </div>
+    <div class='an-table-wrap'><table class='an-table'><thead><tr><th>Pre-evolución</th><th>→ Final</th><th>Gén.</th><th>Pre IV</th><th>Final IV</th><th>+Δ</th><th>Relevo / Estado</th></tr></thead><tbody>
+      <tr class='an-row' data-covered='0'><td><code>#77</code> <strong>Ponyta</strong> <span class='an-mono'>PC 717</span></td><td><code>#78</code> <strong>Rapidash</strong> <span class='an-mono'>PC 1038</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>82,2%</td><td><span class='iv-pill iv-crit'>+8,9%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row is-covered hidden' data-covered='1'><td><code>#129</code> <strong>Magikarp</strong> <span class='an-mono'>PC 111</span></td><td><code>#130</code> <strong>Gyarados</strong> <span class='an-mono'>PC 2380</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>84,4%</td><td><span class='iv-pill iv-ok'>+8,9%</span></td><td><span class='an-muted'>Único ej.</span> <span class='badge-rescue'>⏳ Magikarp 112 (95,6% #Evol)</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#43</code> <strong>Oddish</strong> <span class='an-mono'>PC 403</span></td><td><code>#45</code> <strong>Vileplume</strong> <span class='an-mono'>PC 2049</span></td><td><span class='tag tag-xx'>♀ XX</span></td><td class='an-mono'>84,4%</td><td class='an-mono'>75,6%</td><td><span class='iv-pill iv-crit'>+8,8%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#44</code> <strong>Gloom</strong> <span class='an-mono'>PC 929</span></td><td><code>#45</code> <strong>Vileplume</strong> <span class='an-mono'>PC 2049</span></td><td><span class='tag tag-xx'>♀ XX</span></td><td class='an-mono'>80,0%</td><td class='an-mono'>75,6%</td><td><span class='iv-pill iv-mid'>+4,4%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#92</code> <strong>Gastly</strong> <span class='an-mono'>PC 236</span></td><td><code>#94</code> <strong>Gengar</strong> <span class='an-mono'>PC 1619</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>88,9%</td><td><span class='iv-pill iv-mid'>+4,4%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#1</code> <strong>Bulbasaur</strong> <span class='an-mono'>PC 625</span></td><td><code>#3</code> <strong>Venusaur</strong> <span class='an-mono'>PC 1962</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='badge-ok'>✓ 2 ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#2</code> <strong>Ivysaur</strong> <span class='an-mono'>PC 959</span></td><td><code>#3</code> <strong>Venusaur</strong> <span class='an-mono'>PC 1962</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#19</code> <strong>Rattata</strong> <span class='an-mono'>PC 117</span></td><td><code>#20</code> <strong>Raticate</strong> <span class='an-mono'>PC 1255</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>88,9%</td><td class='an-mono'>86,7%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#33</code> <strong>Nidorino</strong> <span class='an-mono'>PC 509</span></td><td><code>#34</code> <strong>Nidoking</strong> <span class='an-mono'>PC 1801</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>88,9%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#48</code> <strong>Venonat</strong> <span class='an-mono'>PC 424</span></td><td><code>#49</code> <strong>Venomoth</strong> <span class='an-mono'>PC 1631</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#75</code> <strong>Graveler Alola</strong> <span class='an-mono'>PC 806</span></td><td><code>#76</code> <strong>Golem Alola</strong> <span class='an-mono'>PC 2561</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#96</code> <strong>Drowzee</strong> <span class='an-mono'>PC 888</span></td><td><code>#97</code> <strong>Hypno</strong> <span class='an-mono'>PC 817</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>84,4%</td><td class='an-mono'>82,2%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#98</code> <strong>Krabby</strong> <span class='an-mono'>PC 1055</span></td><td><code>#99</code> <strong>Kingler</strong> <span class='an-mono'>PC 2634</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#100</code> <strong>Voltorb</strong> <span class='an-mono'>PC 535</span></td><td><code>#101</code> <strong>Electrode</strong> <span class='an-mono'>PC 883</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>88,9%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#133</code> <strong>Eevee</strong> <span class='an-mono'>PC 713</span></td><td><code>#136</code> <strong>Flareon</strong> <span class='an-mono'>PC 1281</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>88,9%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='badge-ok'>✓ 4 ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#79</code> <strong>Slowpoke Galar</strong> <span class='an-mono'>PC 496</span></td><td><code>#80</code> <strong>Slowbro Galar</strong> <span class='an-mono'>PC 815</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>78,7%</td><td class='an-mono'>77,8%</td><td><span class='iv-pill iv-ok'>+0,9%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+    </tbody></table></div>
+  </section>
+  <section class='an-sec' data-tabsec='pre2fin' data-gen='JOHTO'>
+    <div class='an-sec-head'>
+      <h2 class='region-title' style='margin:0;border:none;padding:0'>JOHTO <span>#152–#251 · 11 pares Pre-evo &gt; Final</span></h2>
+    </div>
+    <div class='an-table-wrap'><table class='an-table'><thead><tr><th>Pre-evolución</th><th>→ Final</th><th>Gén.</th><th>Pre IV</th><th>Final IV</th><th>+Δ</th><th>Relevo / Estado</th></tr></thead><tbody>
+      <tr class='an-row is-covered hidden' data-covered='1'><td><code>#152</code> <strong>Chikorita</strong> <span class='an-mono'>PC 525</span></td><td><code>#154</code> <strong>Meganium</strong> </td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>FALTA</td><td><span class='iv-pill iv-ok'>+93,3%</span></td><td><span class='an-muted'>Único ej.</span> <span class='badge-rescue'>⏳ Bayleef 781 (95,6% #Evol)</span></td></tr>
+      <tr class='an-row is-covered hidden' data-covered='1'><td><code>#153</code> <strong>Bayleef</strong> <span class='an-mono'>PC 617</span></td><td><code>#154</code> <strong>Meganium</strong> </td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>FALTA</td><td><span class='iv-pill iv-ok'>+93,3%</span></td><td><span class='badge-ok'>✓ 2 ej.</span> <span class='badge-rescue'>⏳ Bayleef 781 (95,6% #Evol)</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#133</code> <strong>Eevee</strong> <span class='an-mono'>PC 713</span></td><td><code>#197</code> <strong>Umbreon</strong> <span class='an-mono'>PC 1176</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>82,2%</td><td><span class='iv-pill iv-crit'>+8,9%</span></td><td><span class='badge-ok'>✓ 4 ej.</span> <span class='badge-rescue'>⏳ Eevee 445 (86,7% DMAX)</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#133</code> <strong>Eevee</strong> <span class='an-mono'>PC 713</span></td><td><code>#196</code> <strong>Espeon</strong> <span class='an-mono'>PC 1326</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>84,4%</td><td><span class='iv-pill iv-crit'>+6,7%</span></td><td><span class='badge-ok'>✓ 4 ej.</span> <span class='badge-rescue'>⏳ Eevee 451 (88,9% DMAX)</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#204</code> <strong>Pineco</strong> <span class='an-mono'>PC 363</span></td><td><code>#205</code> <strong>Forretress</strong> <span class='an-mono'>PC 1963</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>84,4%</td><td class='an-mono'>80,0%</td><td><span class='iv-pill iv-mid'>+4,4%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#187</code> <strong>Hoppip</strong> <span class='an-mono'>PC 43</span></td><td><code>#189</code> <strong>Jumpluff</strong> <span class='an-mono'>PC 913</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>95,6%</td><td class='an-mono'>93,3%</td><td><span class='iv-pill iv-ok'>+2,3%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#95</code> <strong>Onix</strong> <span class='an-mono'>PC 807</span></td><td><code>#208</code> <strong>Steelix</strong> <span class='an-mono'>PC 1348</span></td><td><span class='tag tag-xx'>♀ XX</span></td><td class='an-mono'>88,9%</td><td class='an-mono'>86,7%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#123</code> <strong>Scyther</strong> <span class='an-mono'>PC 1145</span></td><td><code>#212</code> <strong>Scizor</strong> <span class='an-mono'>PC 1267</span></td><td><span class='tag tag-xx'>♀ XX</span></td><td class='an-mono'>91,1%</td><td class='an-mono'>88,9%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#158</code> <strong>Totodile</strong> <span class='an-mono'>PC 636</span></td><td><code>#160</code> <strong>Feraligatr</strong> <span class='an-mono'>PC 1205</span></td><td><span class='an-muted'>—</span></td><td class='an-mono'>93,3%</td><td class='an-mono'>91,1%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='badge-ok'>✓ 2 ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#165</code> <strong>Ledyba</strong> <span class='an-mono'>PC 179</span></td><td><code>#166</code> <strong>Ledian</strong> <span class='an-mono'>PC 860</span></td><td><span class='tag tag-xx'>♀ XX</span></td><td class='an-mono'>82,2%</td><td class='an-mono'>80,0%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+      <tr class='an-row' data-covered='0'><td><code>#231</code> <strong>Phanpy</strong> <span class='an-mono'>PC 432</span></td><td><code>#232</code> <strong>Donphan</strong> <span class='an-mono'>PC 1256</span></td><td><span class='tag tag-xy'>♂ XY</span></td><td class='an-mono'>82,2%</td><td class='an-mono'>80,0%</td><td><span class='iv-pill iv-ok'>+2,2%</span></td><td><span class='an-muted'>Único ej.</span></td></tr>
+    </tbody></table></div>
+  </section>
+</div>
+
   <footer>
     ☁️ Progreso sincronizado en la nube entre dispositivos (y copia offline en localStorage).<br>
     <button type="button" class="btn" style="margin-top:8px" onclick="openSyncModal()">☁️ Configurar Sync / PIN</button>
@@ -5678,7 +5959,51 @@ function toggleTheme() {
   try { localStorage.setItem('pgo_theme', document.body.classList.contains('light') ? 'light' : 'dark'); } catch(e) {}
 }
 
+let activeTab = 'limpieza';
+let activeGen = { under90: 'ALL', pre2fin: 'ALL' };
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tab));
+  const cleanBtns = ['btnHideDone', 'btnHideZero'];
+  cleanBtns.forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', tab !== 'limpieza'); });
+  document.querySelectorAll('header .controls button[onclick^="toggleAll"]').forEach(b => b.classList.toggle('hidden', tab !== 'limpieza'));
+  if (tab === 'limpieza') applyFilter(); else applyTabFilters();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function filterGen(tab, gen, btn) {
+  activeGen[tab] = gen;
+  const grp = document.querySelector('.gen-pills[data-group="' + tab + '"]');
+  if (grp) grp.querySelectorAll('.gen-pill').forEach(b => b.classList.toggle('active', b === btn));
+  applyTabFilters();
+}
+
+function applyTabFilters() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  ['under90', 'pre2fin'].forEach(tab => {
+    const gen = activeGen[tab] || 'ALL';
+    const hideInc90 = document.getElementById('chkHideIncU90')?.checked;
+    const hideCov = document.getElementById('chkHideCovered')?.checked;
+    document.querySelectorAll('section.an-sec[data-tabsec="' + tab + '"]').forEach(sec => {
+      const genOk = (gen === 'ALL' || sec.dataset.gen === gen);
+      let vis = 0;
+      sec.querySelectorAll('tr.an-row').forEach(tr => {
+        let show = genOk;
+        if (show && tab === 'under90' && hideInc90 && tr.dataset.inc90 === '1') show = false;
+        if (show && tab === 'pre2fin' && hideCov && tr.dataset.covered === '1') show = false;
+        if (show && q && !tr.textContent.toLowerCase().includes(q)) show = false;
+        tr.classList.toggle('hidden', !show);
+        if (show) vis++;
+      });
+      sec.classList.toggle('hidden', !genOk || (q && vis === 0));
+    });
+  });
+}
+
 function applyFilter() {
+  if (activeTab !== 'limpieza') { applyTabFilters(); return; }
   const q = document.getElementById('searchBox').value.trim().toLowerCase();
   document.querySelectorAll('details.block').forEach(blk => {
     const blkDone = blk.querySelector('.block-cb').checked;
