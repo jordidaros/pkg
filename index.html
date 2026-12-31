@@ -428,7 +428,7 @@
 <body>
 <header>
   <div class="top-row">
-    <h1>📦 Limpieza Cuenta 1 (#1–#386) <span class="badge-ok" style="font-size:0.72em;vertical-align:middle">v7.0 · 30/12 · #1–#325 ✓ · +2 Pestañas · ☁️ Sync</span></h1>
+    <h1>📦 Limpieza Cuenta 1 (#1–#492) <span class="badge-ok" style="font-size:0.72em;vertical-align:middle">v8.0 · 31/12 · #1–#350 ✓ · +Sinnoh · ☁️ Sync</span></h1>
     <div class="progress-wrap">
       <div class="bar"><div class="bar-fill" id="barFill"></div></div>
       <span id="progText">0 / 16 bloques</span>
@@ -444,7 +444,7 @@
     <button type="button" class="btn sync-btn" id="btnSync" onclick="openSyncModal()" title="Sincronización en la nube">☁️ ...</button>
   </div>
   <div class="tab-bar">
-    <button type="button" class="tab-btn active" data-tab="limpieza" onclick="switchTab('limpieza')">📦 Limpieza (#1–#386)</button>
+    <button type="button" class="tab-btn active" data-tab="limpieza" onclick="switchTab('limpieza')">📦 Limpieza (#1–#492)</button>
     <button type="button" class="tab-btn" data-tab="under90" onclick="switchTab('under90')">🎯 Prioridad &lt;90%</button>
     <button type="button" class="tab-btn" data-tab="pre2fin" onclick="switchTab('pre2fin')">📈 Pre-evo → Final</button>
   </div>
@@ -475,6 +475,11 @@
 <a class='pill' href='#block-14' data-pill='14' onclick='openBlock(14)'>B14 #326–#350</a>
 <a class='pill' href='#block-15' data-pill='15' onclick='openBlock(15)'>B15 #351–#375</a>
 <a class='pill' href='#block-16' data-pill='16' onclick='openBlock(16)'>B16 #376–#386</a>
+<a class='pill' href='#block-17' data-pill='17' onclick='openBlock(17)'>B17 #387–#410</a>
+<a class='pill' href='#block-18' data-pill='18' onclick='openBlock(18)'>B18 #411–#430</a>
+<a class='pill' href='#block-19' data-pill='19' onclick='openBlock(19)'>B19 #431–#455</a>
+<a class='pill' href='#block-20' data-pill='20' onclick='openBlock(20)'>B20 #456–#478</a>
+<a class='pill' href='#block-21' data-pill='21' onclick='openBlock(21)'>B21 #479–#492</a>
 
   </div>
 
@@ -4648,7 +4653,7 @@
       </li>
     </ul>
   </div></details>
-<details class='block' id='block-14' data-region='HOENN' data-block='14' open>
+<details class='block' id='block-14' data-region='HOENN' data-block='14'>
   <summary class='block-header'>
     <label class='block-check-wrap' onclick='event.stopPropagation()'>
       <input type='checkbox' class='block-cb' data-key='blk_14'>
@@ -4661,11 +4666,11 @@
     <button type='button' class='copy-btn' data-filter='326-350&amp;!disfraz' onclick='copyFilter(event, this)'>📋 326-350&amp;!disfraz</button>
   </summary>
   <div class='block-body'>
-    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>22 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 24</strong> especies con cambios.</div>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>24 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 24</strong> especies con cambios.</div>
     <ul class='species-list'>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_326_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_326_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#326 Grumpig</code></strong> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4677,14 +4682,14 @@
       </li>
       <li class='sp-item is-zero' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_327_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_327_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#327 Spinda</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <div class='sp-note'>Colección visual por patrón de manchas (8 Spinda) — conservar todos hasta revisar patrones repetidos.</div>
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_328_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_328_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#328 Trapinch</code></strong> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4695,18 +4700,18 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_329_normal' data-block='14'>
-          <span class='sp-text'><strong><code>#329 Vibrava</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_329_normal' data-block='14' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#329 Vibrava</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-rescue'><span class='mon-pc'>PC 680</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-rescue'>RESCATAR (#BEST actual): sigue #BEST Vibrava al evolucionar PC 516 a Flygon DMAX (quitar #DMAX)</span> · <strong>quitar <span class='tag tag-dmax'>#DMAX</span></strong> <em>(se queda por otro motivo)</em></span></li>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 516</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> · <span class='tag tag-evol'>#Evol</span> Evolucionar a Flygon DMAX</span></li>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 429</span><span class='mon-meta'>♀ 77.8%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='tag tag-evol'>#Evol</span> Evol + purificar + tx (falta #330 Flygon en Oscuro y Purificado)</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 516</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 429</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_330_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_330_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#330 Flygon</code></strong> <span class='badge-del'>7 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4724,7 +4729,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_331_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_331_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#331 Cacnea</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4733,7 +4738,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_332_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_332_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#332 Cacturne</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4744,7 +4749,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_333_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_333_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#333 Swablu</code></strong> <span class='badge-del'>3 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4759,7 +4764,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_334_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_334_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#334 Altaria</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4769,7 +4774,7 @@
       </li>
       <li class='sp-item is-zero' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_335_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_335_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#335 Zangoose</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4781,7 +4786,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_337_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_337_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#337 Lunatone</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4790,7 +4795,7 @@
       </li>
       <li class='sp-item is-zero' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_338_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_338_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#338 Solrock</code></strong> <span class='badge-ok'>0 cambios</span></span>
         </label>
         <ul class='mon-list'>
@@ -4801,22 +4806,22 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_339_normal' data-block='14'>
-          <span class='sp-text'><strong><code>#339 Barboach</code></strong> <span class='badge-del'>4 tx</span></span>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_339_normal' data-block='14' data-default-done='1' checked>
+          <span class='sp-text'><strong><code>#339 Barboach</code></strong> <span class='badge-del'>5 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 592</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
           <li class='mon-row k-warn'><span class='mon-pc'>PC 503</span><span class='mon-meta'>♂ 86.7%</span> <span>→ Empate 86.7% (gana PC 592) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 486</span><span class='mon-meta'>♀ 64.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 459</span><span class='mon-meta'>♀ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
-          <li class='mon-row k-warn'><span class='mon-pc'>PC 311</span><span class='mon-meta'>♂ 48.9%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXS/familia: #Evol a Whiscash XXS</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 311</span><span class='mon-meta'>♂ 48.9%</span> <span>→ <span class='tag tag-blue'>Tamaño</span> Regla 1 XXS/familia: #Evol a Whiscash XXS [HECHO → Whiscash PC 845] · <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 288</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
           <li class='mon-row k-tx'><span class='mon-pc'>PC 58</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_340_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_340_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#340 Whiscash</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4826,7 +4831,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_341_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_341_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#341 Corphish</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4835,7 +4840,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_342_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_342_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#342 Crawdaunt</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4844,7 +4849,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_343_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_343_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#343 Baltoy</code></strong> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4855,7 +4860,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_344_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_344_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#344 Claydol</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4864,7 +4869,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_345_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_345_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#345 Lileep</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4873,7 +4878,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_346_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_346_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#346 Cradily</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4882,7 +4887,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_347_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_347_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#347 Anorith</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4891,7 +4896,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_348_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_348_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#348 Armaldo</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4900,7 +4905,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_349_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_349_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#349 Feebas</code></strong> <span class='badge-del'>2 tx</span></span>
         </label>
         <ul class='mon-list'>
@@ -4912,7 +4917,7 @@
       </li>
       <li class='sp-item' data-block='14'>
         <label class='sp-label'>
-          <input type='checkbox' class='sp-cb' data-key='sp_pc_350_normal' data-block='14'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_350_normal' data-block='14' data-default-done='1' checked>
           <span class='sp-text'><strong><code>#350 Milotic</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
         </label>
         <ul class='mon-list'>
@@ -4925,7 +4930,7 @@
       </li>
     </ul>
   </div></details>
-<details class='block' id='block-15' data-region='HOENN' data-block='15'>
+<details class='block' id='block-15' data-region='HOENN' data-block='15' open>
   <summary class='block-header'>
     <label class='block-check-wrap' onclick='event.stopPropagation()'>
       <input type='checkbox' class='block-cb' data-key='blk_15'>
@@ -4938,8 +4943,35 @@
     <button type='button' class='copy-btn' data-filter='351-375&amp;!disfraz' onclick='copyFilter(event, this)'>📋 351-375&amp;!disfraz</button>
   </summary>
   <div class='block-body'>
-    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>20 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>18 / 23</strong> especies con cambios.</div>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>21 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 26</strong> especies con cambios.</div>
     <ul class='species-list'>
+      <li class='sp-item' data-block='15'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_351_normal' data-block='15'>
+          <span class='sp-text'><strong><code>#351 Castform</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 683</span><span class='mon-meta'> 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='15'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_351_lluvia' data-block='15'>
+          <span class='sp-text'><strong><code>#351 Castform Lluvia</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1164</span><span class='mon-meta'> 77.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='15'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_351_sol' data-block='15'>
+          <span class='sp-text'><strong><code>#351 Castform Sol</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 960</span><span class='mon-meta'> 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
       <li class='sp-item' data-block='15'>
         <label class='sp-label'>
           <input type='checkbox' class='sp-cb' data-key='sp_pc_352_normal' data-block='15'>
@@ -5028,11 +5060,11 @@
       <li class='sp-item' data-block='15'>
         <label class='sp-label'>
           <input type='checkbox' class='sp-cb' data-key='sp_pc_359_normal' data-block='15'>
-          <span class='sp-text'><strong><code>#359 Absol</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+          <span class='sp-text'><strong><code>#359 Absol</code></strong> <span class='badge-del'>1 tx</span></span>
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-ok'><span class='mon-pc'>PC 2519</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-mega'>MNEW</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 1054</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-mega'>MEGA</span> <span>→ <span class='tag tag-mega'>#M2</span>: pasar Mega a #M2 (superado por Absol 97.8%)</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1054</span><span class='mon-meta'>♀ 82.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
         </ul>
       </li>
       <li class='sp-item' data-block='15'>
@@ -5061,7 +5093,7 @@
         </label>
         <ul class='mon-list'>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 1184</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-mega'>MEGA</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
-          <li class='mon-row k-edit'><span class='mon-pc'>PC 1079</span><span class='mon-meta'>♂ 35.6%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='tag tag-mega'>#MNEW</span>: &#161;ES SHINY! a&#241;adir #MNEW</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1079</span><span class='mon-meta'>♂ 35.6%</span> <span class='tag tag-shiny'>SHINY</span> <span class='tag tag-mega'>MEGA</span> <span>→ <span class='tag tag-mega'>#MNEW</span>: Mega Shiny ya hecha ✓ (pasa a #MEGA)</span></li>
           <li class='mon-row k-warn'><span class='mon-pc'>PC 891</span><span class='mon-meta'>♀ 88.9%</span> <span>→ Empate 88.9% (gana PC 1184) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
         </ul>
       </li>
@@ -5360,6 +5392,1323 @@
         <ul class='mon-list'>
           <li class='mon-row k-edit'><span class='mon-pc'>PC 1619</span><span class='mon-meta'> 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
         </ul>
+      </li>
+    </ul>
+  </div></details>
+<h2 class='region-title' id='reg-sinnoh'>SINNOH <span>#387–#492</span></h2>
+<details class='block' id='block-17' data-region='SINNOH' data-block='17'>
+  <summary class='block-header'>
+    <label class='block-check-wrap' onclick='event.stopPropagation()'>
+      <input type='checkbox' class='block-cb' data-key='blk_17'>
+    </label>
+    <div class='block-title-wrap'>
+      <span class='block-num'>Bloque 17</span>
+      <span class='block-range'>#387–#410</span>
+      <span class='block-progress' data-prog='17'></span>
+    </div>
+    <button type='button' class='copy-btn' data-filter='387-410&amp;!disfraz' onclick='copyFilter(event, this)'>📋 387-410&amp;!disfraz</button>
+  </summary>
+  <div class='block-body'>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>34 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 24</strong> especies con cambios.</div>
+    <ul class='species-list'>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_387_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#387 Turtwig</code></strong> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 667</span><span class='mon-meta'>♂ 91.1%</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong> · añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 663</span><span class='mon-meta'>♂ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 659</span><span class='mon-meta'>♂ 86.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 215</span><span class='mon-meta'>♂ 6.7%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_388_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#388 Grotle</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 417</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_389_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#389 Torterra</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 746</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_390_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#390 Chimchar</code></strong> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 694</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 529</span><span class='mon-meta'>♂ 86.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 396</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 299</span><span class='mon-meta'>♂ 35.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_391_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#391 Monferno</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 658</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_392_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#392 Infernape</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1514</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1090</span><span class='mon-meta'>♂ 66.7%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_393_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#393 Piplup</code></strong> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 594</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 594</span><span class='mon-meta'>♂ 84.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 387</span><span class='mon-meta'>♂ 22.2%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 149</span><span class='mon-meta'>♂ 40%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 45</span><span class='mon-meta'>♂ 82.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 Comprobar si <code>PC 387</code> y <code>PC 149</code> tienen el mismo <code>#FONDO</code> (si es repetido, conservar <code>149</code> en Piplup y <code>387</code> → Prinplup o <code>#Reserva</code>/<code>tx</code>).</em></div>
+      </li>
+      <li class='sp-item is-zero' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_394_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#394 Prinplup</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 966</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_395_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#395 Empoleon</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2820</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2723</span><span class='mon-meta'>♀ 97.8%</span> <span class='tag tag-star'>★</span> <span>→ Superado &gt;90% → quitar ★ y <span class='tag tag-tx'>tx</span>, o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1243</span><span class='mon-meta'>♂ 100%</span> <span class='tag tag-star'>★</span> <span class='tag tag-star'>100%</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 619</span><span class='mon-meta'>♂ 57.8%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_396_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#396 Starly</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>12 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 579</span><span class='mon-meta'>♂ 82.2%</span> <span class='tag tag-best'>BEST</span> <span>→ <strong>quitar <span class='tag tag-best'>#BEST</span></strong> · <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 544</span><span class='mon-meta'>♀ 53.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 417</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 413</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 411</span><span class='mon-meta'>♂ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 375</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 274</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 232</span><span class='mon-meta'>♀ 73.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 205</span><span class='mon-meta'>♀ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 190</span><span class='mon-meta'>♂ 35.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 159</span><span class='mon-meta'>♂ 53.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 133</span><span class='mon-meta'>♀ 84.4%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 131</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 113</span><span class='mon-meta'>♂ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_397_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#397 Staravia</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 929</span><span class='mon-meta'>♂ 82.2%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 542</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 465</span><span class='mon-meta'>♀ 77.8%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='tag tag-evol'>#Evol</span> Evol a #398 Staraptor + purificar (tacha #398 Oscuro y Purif; al purificar sube a 84.4% ♀ y mejora al 1574 ♀ 82.2%, o tx)</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 261</span><span class='mon-meta'>♀ 48.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_398_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#398 Staraptor</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1601</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-mega'>MEGA</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1596</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-mega'>M2</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1574</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-mega'>M2</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 350</span><span class='mon-meta'>♀ 40%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 37</span><span class='mon-meta'>♂ 55.6%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_399_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#399 Bidoof</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>10 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 512</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 318</span><span class='mon-meta'>♂ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 313</span><span class='mon-meta'>♂ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 283</span><span class='mon-meta'>♀ 68.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 238</span><span class='mon-meta'>♀ 68.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 167</span><span class='mon-meta'>♀ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 113</span><span class='mon-meta'>♀ 80%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 109</span><span class='mon-meta'>♀ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 91</span><span class='mon-meta'>♀ 80%</span> <span>→ Empate 80% (gana PC 113) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 69</span><span class='mon-meta'>♂ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 61</span><span class='mon-meta'>♂ 40%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 28</span><span class='mon-meta'>♂ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 10</span><span class='mon-meta'>♂ 31.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_400_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#400 Bibarel</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1295</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 960</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 924</span><span class='mon-meta'>♀ 28.9%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 591</span><span class='mon-meta'>♀ 64.4%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_401_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#401 Kricketot</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 262</span><span class='mon-meta'>♀ 64.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 95</span><span class='mon-meta'>♀ 33.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 63</span><span class='mon-meta'>♂ 80%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_402_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#402 Kricketune</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1152</span><span class='mon-meta'>♂ 37.8%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 890</span><span class='mon-meta'>♀ 75.6%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 692</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_403_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#403 Shinx</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 680</span><span class='mon-meta'>♂ 73.3%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 594</span><span class='mon-meta'>♀ 77.8%</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span> · <span class='tag tag-evol'>Pokédex Purif</span> Evol a #404 Luxio Purificado (tacha #404 en Dex Purif Y hereda #BEST #XX de Luxio cuando Luxio 963 suba a Luxray!)</span></li>
+          <li class='mon-row k-rescue'><span class='mon-pc'>PC 362</span><span class='mon-meta'>♀ 66.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='badge-rescue'>RESCATAR (#BEST actual): sigue #BEST #XX Shinx cuando Shinx Purif 594 suba a Luxio</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 175</span><span class='mon-meta'>♀ 55.6%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='tag tag-evol'>#Evol</span> Evol (&#215;2 → #405 Luxray) + purificar + tx (tacha #404 Luxio Osc, #405 Luxray Osc y #405 Luxray Purif)</span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_404_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#404 Luxio</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 963</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span> · <span class='tag tag-evol'>#Evol</span> Evolucionar a #405 Luxray ♀ #BEST #XX ★ (+40.0% sobre Luxray ♀ 51.1% PC 845; Shinx Purif 594 hereda #XX de Luxio!)</span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 861</span><span class='mon-meta'>♀ 64.4%</span> <span class='tag tag-best'>BEST</span> <span>→ <strong>quitar <span class='tag tag-best'>#BEST</span></strong> · <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 613</span><span class='mon-meta'>♂ 84.4%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_405_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#405 Luxray</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1230</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 845</span><span class='mon-meta'>♀ 51.1%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_406_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#406 Budew</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 476</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_407_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#407 Roserade</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2745</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_408_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#408 Cranidos</code></strong> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1414</span><span class='mon-meta'>♂ 60%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 761</span><span class='mon-meta'>♂ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 388</span><span class='mon-meta'>♂ 73.3%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='badge-del'>BORRAR (tx)</span> · Pok&#233;dex Oscura (#408/#409) YA completa y solo 5 ATK (usa PC 387 para purificar #408) → BORRAR (tx)</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 387</span><span class='mon-meta'>♀ 64.4%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='tag tag-evol'>#Evol</span> Purificar + tx (tacha #408 Cranidos Purificado en Pok&#233;dex)</span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_409_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#409 Rampardos</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1393</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 329</span><span class='mon-meta'>♂ 66.7%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='17'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_410_normal' data-block='17'>
+          <span class='sp-text'><strong><code>#410 Shieldon</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 375</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 99</span><span class='mon-meta'>♂ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+<details class='block' id='block-18' data-region='SINNOH' data-block='18'>
+  <summary class='block-header'>
+    <label class='block-check-wrap' onclick='event.stopPropagation()'>
+      <input type='checkbox' class='block-cb' data-key='blk_18'>
+    </label>
+    <div class='block-title-wrap'>
+      <span class='block-num'>Bloque 18</span>
+      <span class='block-range'>#411–#430</span>
+      <span class='block-progress' data-prog='18'></span>
+    </div>
+    <button type='button' class='copy-btn' data-filter='411-430&amp;!disfraz' onclick='copyFilter(event, this)'>📋 411-430&amp;!disfraz</button>
+  </summary>
+  <div class='block-body'>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>25 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 22</strong> especies con cambios.</div>
+    <ul class='species-list'>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_411_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#411 Bastiodon</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 813</span><span class='mon-meta'>♂ 75.6%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='badge-del'>BORRAR (tx)</span> · Pok&#233;dex Oscuro y Purificado (#410/#411) YA completa (&lt;85% con Frust) → BORRAR (tx)</span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 653</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 366</span><span class='mon-meta'>♀ 46.7%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_412_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#412 Burmy Planta</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 206</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 204</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ Empate 93.3% (gana PC 206) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 202</span><span class='mon-meta'>♂ 84.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 122</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ Superado &gt;90% → quitar ★ y <span class='tag tag-tx'>tx</span>, o <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+        <div class='sp-note'><em>🎨 MultiForm (tienes <strong>2 Planta verde, 1 Arena y 1 Basura</strong>): conservar el único Arena, el único Basura y el mejor Planta como <code>#BEST</code>; el 2.º Planta pasa a <code>tx</code>.</em></div>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_413_arena' data-block='18'>
+          <span class='sp-text'><strong><code>#413 Wormadam Arena</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 750</span><span class='mon-meta'>♀ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 745</span><span class='mon-meta'>♀ 86.7%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_413_basura' data-block='18'>
+          <span class='sp-text'><strong><code>#413 Wormadam Basura</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 68</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_413_planta' data-block='18'>
+          <span class='sp-text'><strong><code>#413 Wormadam Planta</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 785</span><span class='mon-meta'>♀ 82.2%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_414_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#414 Mothim</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1435</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_415_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#415 Combee</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>3 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 381</span><span class='mon-meta'>♂ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 351</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 274</span><span class='mon-meta'>♀ 86.7%</span> <span class='tag tag-dmax'>DMAX</span> <span class='tag tag-blue'>FONDO</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span> · <span class='tag tag-evol'>#Evol</span> Evolucionar a #416 Vespiquen #BEST #DMAX #FONDO (&#250;nica ♀ DMAX, empata 86.7% y acumula DMAX+FONDO; rescatar Combee ♀ 197)</span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 203</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 198</span><span class='mon-meta'>♂ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-rescue'><span class='mon-pc'>PC 197</span><span class='mon-meta'>♀ 84.4%</span> <span>→ <span class='badge-rescue'>RESCATAR: pasa a #BEST #XX Combee al evolucionar Combee ♀ 274 DMAX+FONDO a Vespiquen</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 196</span><span class='mon-meta'>♂ 86.7%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='badge-warn'>DMAX sobrante</span> → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#TXC2</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 66</span><span class='mon-meta'>♀ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 19</span><span class='mon-meta'>♂ 51.1%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_416_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#416 Vespiquen</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1163</span><span class='mon-meta'>♀ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 826</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 <code>PC 1163 (86.7%)</code> pasará a <code>tx</code> cuando evoluciones <code>Combee ♀ PC 274 (86.7% DMAX+FONDO)</code> a Vespiquen.</em></div>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_417_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#417 Pachirisu</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 666</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 434</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_418_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#418 Buizel</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 510</span><span class='mon-meta'>♂ 48.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 429</span><span class='mon-meta'>♂ 77.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 426</span><span class='mon-meta'>♀ 75.6%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 306</span><span class='mon-meta'>♂ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_419_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#419 Floatzel</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 33</span><span class='mon-meta'>♂ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 33</span><span class='mon-meta'>♀ 77.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_420_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#420 Cherubi</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 646</span><span class='mon-meta'>♀ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 394</span><span class='mon-meta'>♀ 86.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_421_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#421 Cherrim Encapotado</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 856</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 394</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <strong>quitar <span class='tag tag-best'>#BEST</span></strong> · Empate 88.9% (gana PC 856) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+        <div class='sp-note'><em>🎨 MultiForm (<strong>1 Encapotado y 1 Soleado</strong>): ambos se quedan como <code>#BEST</code> de su forma.</em></div>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_422_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#422 Shellos Este</code></strong> <span class='badge-del'>5 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 653</span><span class='mon-meta'>♂ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 498</span><span class='mon-meta'>♀ 80%</span> <span class='tag tag-best'>BEST</span> <span>→ <strong>quitar <span class='tag tag-best'>#BEST</span></strong> · <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 326</span><span class='mon-meta'>♂ 26.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 131</span><span class='mon-meta'>♀ 46.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 115</span><span class='mon-meta'>♂ 86.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 46</span><span class='mon-meta'>♂ 53.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+        <div class='sp-note'><em>🎨 MultiForm (<strong>1 Oeste rosa y 5 Este verde</strong>): conservar el único Oeste (rosa) + el mejor Este (verde) como <code>#BEST</code> (<code>498</code> y <code>115</code>); los otros <strong>4 Este</strong> pasan a <code>tx</code>.</em></div>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_423_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#423 Gastrodon Este</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 980</span><span class='mon-meta'>♀ 86.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 974</span><span class='mon-meta'>♀ 84.4%</span> <span class='tag tag-best'>BEST</span> <span>→ <strong>quitar <span class='tag tag-best'>#BEST</span></strong> · <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 308</span><span class='mon-meta'>♀ 26.7%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>🎨 MultiForm (<strong>2 Oeste rosa y 1 Este verde</strong>): se quedan los <strong>3</strong> (<code>980</code> y <code>974</code> como <code>#BEST</code> de cada forma + <code>308</code> <code>#SHINY</code>).</em></div>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_424_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#424 Ambipom</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1467</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_425_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#425 Drifloon</code></strong> <span class='badge-del'>5 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 970</span><span class='mon-meta'>♂ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 798</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 494</span><span class='mon-meta'>♂ 84.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 300</span><span class='mon-meta'>♀ 37.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 240</span><span class='mon-meta'>♀ 64.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 14</span><span class='mon-meta'>♂ 33.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_426_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#426 Drifblim</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 173</span><span class='mon-meta'>♀ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_427_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#427 Buneary</code></strong> <span class='badge-del'>6 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 719</span><span class='mon-meta'>♂ 55.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 676</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 590</span><span class='mon-meta'>♂ 64.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 257</span><span class='mon-meta'>♂ 44.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 124</span><span class='mon-meta'>♂ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 91</span><span class='mon-meta'>♂ 86.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 15</span><span class='mon-meta'>♂ 24.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_428_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#428 Lopunny</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1153</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-mega'>MEGA</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1142</span><span class='mon-meta'>♀ 80%</span> <span class='tag tag-mega'>M2</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_429_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#429 Mismagius</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1469</span><span class='mon-meta'>♂ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='18'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_430_normal' data-block='18'>
+          <span class='sp-text'><strong><code>#430 Honchkrow</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1601</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+<details class='block' id='block-19' data-region='SINNOH' data-block='19'>
+  <summary class='block-header'>
+    <label class='block-check-wrap' onclick='event.stopPropagation()'>
+      <input type='checkbox' class='block-cb' data-key='blk_19'>
+    </label>
+    <div class='block-title-wrap'>
+      <span class='block-num'>Bloque 19</span>
+      <span class='block-range'>#431–#455</span>
+      <span class='block-progress' data-prog='19'></span>
+    </div>
+    <button type='button' class='copy-btn' data-filter='431-455&amp;!disfraz' onclick='copyFilter(event, this)'>📋 431-455&amp;!disfraz</button>
+  </summary>
+  <div class='block-body'>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>35 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>17 / 24</strong> especies con cambios.</div>
+    <ul class='species-list'>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_431_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#431 Glameow</code></strong> <span class='badge-del'>9 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 765</span><span class='mon-meta'>♀ 82.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 681</span><span class='mon-meta'>♂ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 553</span><span class='mon-meta'>♀ 37.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 457</span><span class='mon-meta'>♀ 55.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 387</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 279</span><span class='mon-meta'>♂ 60%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 225</span><span class='mon-meta'>♂ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 165</span><span class='mon-meta'>♀ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 11</span><span class='mon-meta'>♀ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 11</span><span class='mon-meta'>♂ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_432_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#432 Purugly</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1208</span><span class='mon-meta'>♀ 40%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 829</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_433_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#433 Chingling</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 566</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 552</span><span class='mon-meta'>♀ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_434_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#434 Stunky</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 596</span><span class='mon-meta'>♀ 84.4%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 515</span><span class='mon-meta'>♂ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_435_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#435 Skuntank</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1356</span><span class='mon-meta'>♂ 40%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1323</span><span class='mon-meta'>♀ 86.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_436_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#436 Bronzor</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 440</span><span class='mon-meta'> 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_437_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#437 Bronzong</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1778</span><span class='mon-meta'> 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 976</span><span class='mon-meta'> 37.8%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_438_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#438 Bonsly</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 731</span><span class='mon-meta'>♂ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_439_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#439 Mime Jr.</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 618</span><span class='mon-meta'>♂ 93.3%</span> <span>→ Empate 93.3% (gana PC 615) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 615</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_440_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#440 Happiny</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 192</span><span class='mon-meta'>♀ 82.2%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 190</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_441_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#441 Chatot</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1338</span><span class='mon-meta'>♀ 66.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1101</span><span class='mon-meta'>♂ 68.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_442_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#442 Spiritomb</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 875</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_443_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#443 Gible</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 857</span><span class='mon-meta'>♀ 82.2%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 465</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 409</span><span class='mon-meta'>♀ 73.3%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_444_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#444 Gabite</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1041</span><span class='mon-meta'>♀ 84.4%</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 792</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_445_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#445 Garchomp</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 4219</span><span class='mon-meta'>♀ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-mega'>MEGA</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ comprobar <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 4140</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 3993</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>ÉLITE</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 3324</span><span class='mon-meta'>♂ 46.7%</span> <span class='tag tag-shiny'>SHINY</span> <span class='tag tag-mega'>MNEW</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ comprobar <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2423</span><span class='mon-meta'>♀ 95.6%</span> <span class='tag tag-star'>★</span> <span>→ Empate 95.6% (gana PC 4219) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2237</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1440</span><span class='mon-meta'>♂ 84.4%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_446_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#446 Munchlax</code></strong> <span class='badge-del'>5 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1074</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1068</span><span class='mon-meta'>♂ 91.1%</span> <span>→ Empate 91.1% (gana PC 1074) → <span class='tag tag-tx'>tx</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1054</span><span class='mon-meta'>♂ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1051</span><span class='mon-meta'>♂ 88.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1047</span><span class='mon-meta'>♂ 82.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1036</span><span class='mon-meta'>♂ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1020</span><span class='mon-meta'>♂ 71.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_447_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#447 Riolu</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 560</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_448_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#448 Lucario</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1992</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-mega'>MEGA</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1593</span><span class='mon-meta'>♂ 86.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1496</span><span class='mon-meta'>♂ 80%</span> <span class='tag tag-shiny'>SHINY</span> <span class='tag tag-mega'>MEGA</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1465</span><span class='mon-meta'>♂ 66.7%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1125</span><span class='mon-meta'>♂ 82.2%</span> <span class='tag tag-mega'>M2</span> <span class='tag tag-mega'>MTO4</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_449_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#449 Hippopotas</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>8 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 900</span><span class='mon-meta'>♀ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 838</span><span class='mon-meta'>♂ 31.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 583</span><span class='mon-meta'>♂ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 533</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 324</span><span class='mon-meta'>♂ 80%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 277</span><span class='mon-meta'>♂ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 252</span><span class='mon-meta'>♀ 82.2%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 231</span><span class='mon-meta'>♀ 35.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 197</span><span class='mon-meta'>♀ 46.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 53</span><span class='mon-meta'>♂ 46.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_450_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#450 Hippowdon</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1738</span><span class='mon-meta'>♂ 88.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1736</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1466</span><span class='mon-meta'>♀ 44.4%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_451_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#451 Skorupi</code></strong> <span class='badge-del'>4 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 777</span><span class='mon-meta'>♂ 60%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 714</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 628</span><span class='mon-meta'>♀ 51.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 499</span><span class='mon-meta'>♂ 53.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 168</span><span class='mon-meta'>♀ 37.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_452_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#452 Drapion</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2577</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1359</span><span class='mon-meta'>♂ 82.2%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 535</span><span class='mon-meta'>♂ 77.8%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_453_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#453 Croagunk</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>4 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 644</span><span class='mon-meta'>♀ 80%</span> <span class='tag tag-blue'>PURIF</span> <span>→ <span class='tag tag-evol'>Pokédex Purif</span> Evol a #454 Toxicroak Purificado + tx (tacha #454 en Pok&#233;dex Purificada; ya tienes Croagunk ♀ 391 de 84.4%)</span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 391</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 385</span><span class='mon-meta'>♀ 77.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 384</span><span class='mon-meta'>♀ 31.1%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 383</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 337</span><span class='mon-meta'>♂ 57.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 160</span><span class='mon-meta'>♂ 35.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='19'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_454_normal' data-block='19'>
+          <span class='sp-text'><strong><code>#454 Toxicroak</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1052</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+<details class='block' id='block-20' data-region='SINNOH' data-block='20'>
+  <summary class='block-header'>
+    <label class='block-check-wrap' onclick='event.stopPropagation()'>
+      <input type='checkbox' class='block-cb' data-key='blk_20'>
+    </label>
+    <div class='block-title-wrap'>
+      <span class='block-num'>Bloque 20</span>
+      <span class='block-range'>#456–#478</span>
+      <span class='block-progress' data-prog='20'></span>
+    </div>
+    <button type='button' class='copy-btn' data-filter='456-478&amp;!disfraz' onclick='copyFilter(event, this)'>📋 456-478&amp;!disfraz</button>
+  </summary>
+  <div class='block-body'>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>29 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>21 / 23</strong> especies con cambios.</div>
+    <ul class='species-list'>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_456_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#456 Finneon</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>2 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 714</span><span class='mon-meta'>♀ 40%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 526</span><span class='mon-meta'>♂ 77.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 412</span><span class='mon-meta'>♀ 93.3%</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong> · añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span> · <span class='tag tag-evol'>#Evol</span> Evolucionar a #457 Lumineon ♀ #BEST #XX ★ (+13.3% sobre Lumineon ♀ 80.0% PC 1417; rescatar Finneon ♀ 364)</span></li>
+          <li class='mon-row k-rescue'><span class='mon-pc'>PC 364</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-rescue'>RESCATAR: pasa a #BEST #XX Finneon al evolucionar Finneon ♀ 412 (93.3% ★) a Lumineon</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 165</span><span class='mon-meta'>♂ 40%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_457_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#457 Lumineon</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1417</span><span class='mon-meta'>♀ 80%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 756</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_458_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#458 Mantyke</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 760</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_459_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#459 Snover</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-del'>27 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 893</span><span class='mon-meta'>♀ 48.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 885</span><span class='mon-meta'>♂ 68.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 819</span><span class='mon-meta'>♀ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 783</span><span class='mon-meta'>♀ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 688</span><span class='mon-meta'>♂ 68.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 657</span><span class='mon-meta'>♂ 62.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 652</span><span class='mon-meta'>♀ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 626</span><span class='mon-meta'>♂ 57.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 585</span><span class='mon-meta'>♂ 28.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 484</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 445</span><span class='mon-meta'>♂ 55.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 437</span><span class='mon-meta'>♂ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 425</span><span class='mon-meta'>♀ 64.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 412</span><span class='mon-meta'>♂ 28.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 400</span><span class='mon-meta'>♂ 37.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 392</span><span class='mon-meta'>♀ 60%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 369</span><span class='mon-meta'>♀ 73.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 297</span><span class='mon-meta'>♀ 48.9%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 216</span><span class='mon-meta'>♂ 13.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 183</span><span class='mon-meta'>♀ 84.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 115</span><span class='mon-meta'>♂ 77.8%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 107</span><span class='mon-meta'>♀ 53.3%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 74</span><span class='mon-meta'>♂ 40%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 48</span><span class='mon-meta'>♂ 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 46</span><span class='mon-meta'>♂ 46.7%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 45</span><span class='mon-meta'>♂ 55.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 15</span><span class='mon-meta'>♂ 64.4%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 14</span><span class='mon-meta'>♂ 42.2%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 13</span><span class='mon-meta'>♀ 17.8%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_460_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#460 Abomasnow</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1617</span><span class='mon-meta'>♂ 82.2%</span> <span class='tag tag-blue'>PURIF</span> <span class='tag tag-mega'>M2</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1000</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-mega'>MNEW</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 996</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 505</span><span class='mon-meta'>♀ 57.8%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_461_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#461 Weavile</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2975</span><span class='mon-meta'>♀ 97.8%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2807</span><span class='mon-meta'>♀ 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 Falta <code>♂ #XY</code>: en Johto tienes <code>Sneasel ♂ 862 (DMAX+FONDO+XXL)</code> — al subirlo cubres <code>#XY+#DMAX+#FONDO</code> (comparar XXL vs <code>2807</code>).</em></div>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_462_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#462 Magnezone</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 3190</span><span class='mon-meta'> 95.6%</span> <span class='tag tag-blue'>ÉLITE</span> <span class='tag tag-blue'>XXL</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong> · añadir <span class='tag tag-best'>#BEST</span> · <span class='tag tag-blue'>Tamaño</span> 2 Magnezone XXL (con PC 1597): conservar #XXL solo en el m&#225;s grande (3190 sigue #BEST #&#201;LITE ★)</span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2992</span><span class='mon-meta'> 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2554</span><span class='mon-meta'> 46.7%</span> <span class='tag tag-blue'>XXS</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1597</span><span class='mon-meta'> 35.6%</span> <span class='tag tag-blue'>XXL</span> <span>→ <span class='tag tag-blue'>Tamaño</span> 2 Magnezone XXL (con PC 3190): conservar #XXL solo en el m&#225;s grande — si 3190 es mayor, 1597 pasa a tx</span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 413</span><span class='mon-meta'> 62.2%</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 3 <code>#ÉLITE</code> (<code>3190</code> titular, <code>2992</code> <code>#Reserva</code>, <code>413</code> <code>#Reserva</code>/<code>tx</code> si repite ataque) + comparar XXL entre <code>3190</code> y <code>1597</code>.</em></div>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_463_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#463 Lickilicky</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1177</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 790</span><span class='mon-meta'>♂ 55.6%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_464_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#464 Rhyperior</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 164</span><span class='mon-meta'>♂ 93.3%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_465_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#465 Tangrowth</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1269</span><span class='mon-meta'>♂ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xy'>#XY</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_466_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#466 Electivire</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2079</span><span class='mon-meta'>♂ 35.6%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1312</span><span class='mon-meta'>♂ 95.6%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_467_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#467 Magmortar</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2037</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1762</span><span class='mon-meta'>♂ 86.7%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_468_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#468 Togekiss</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1899</span><span class='mon-meta'>♂ 97.8%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_469_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#469 Yanmega</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 213</span><span class='mon-meta'>♀ 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_470_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#470 Leafeon</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2491</span><span class='mon-meta'>♂ 80%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_471_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#471 Glaceon</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1302</span><span class='mon-meta'>♂ 80%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_472_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#472 Gliscor</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 813</span><span class='mon-meta'>♂ 68.9%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_473_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#473 Mamoswine</code></strong><span class='badge-gd'>♂/♀ XX·XY</span> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2937</span><span class='mon-meta'>♀ 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span> <span class='tag tag-xx'>#XX</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_474_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#474 Porygon-Z</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1371</span><span class='mon-meta'> 86.7%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_475_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#475 Gallade</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1743</span><span class='mon-meta'>♂ 88.9%</span> <span class='tag tag-mega'>MEGA</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_476_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#476 Probopass</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 913</span><span class='mon-meta'>♂ 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_477_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#477 Dusknoir</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 879</span><span class='mon-meta'> 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='20'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_478_normal' data-block='20'>
+          <span class='sp-text'><strong><code>#478 Froslass</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 857</span><span class='mon-meta'>♀ 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+    </ul>
+  </div></details>
+<details class='block' id='block-21' data-region='SINNOH' data-block='21'>
+  <summary class='block-header'>
+    <label class='block-check-wrap' onclick='event.stopPropagation()'>
+      <input type='checkbox' class='block-cb' data-key='blk_21'>
+    </label>
+    <div class='block-title-wrap'>
+      <span class='block-num'>Bloque 21</span>
+      <span class='block-range'>#479–#492</span>
+      <span class='block-progress' data-prog='21'></span>
+    </div>
+    <button type='button' class='copy-btn' data-filter='479-492&amp;!disfraz' onclick='copyFilter(event, this)'>📋 479-492&amp;!disfraz</button>
+  </summary>
+  <div class='block-body'>
+    <div class='block-summary'>Ordenado por <strong>PC ↓</strong> dentro de cada especie · <strong>2 <span class='tag tag-tx'>tx</span> directos</strong> · <strong>13 / 15</strong> especies con cambios.</div>
+    <ul class='species-list'>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_479_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#479 Rotom</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 847</span><span class='mon-meta'> 84.4%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 835</span><span class='mon-meta'> 75.6%</span> <span>→ <span class='badge-del'>BORRAR (tx)</span></span></li>
+        </ul>
+        <div class='sp-note'><em>🎨 Ambos son <strong>Rotom Normal</strong> (faltan las otras 5 formas): <code>847</code> = <code>#BEST</code>, <code>835</code> = <code>#Reserva</code> o intercambio.</em></div>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_480_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#480 Uxie</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1706</span><span class='mon-meta'> 68.9%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1387</span><span class='mon-meta'> 77.8%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_481_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#481 Mesprit</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1712</span><span class='mon-meta'> 88.9%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1708</span><span class='mon-meta'> 82.2%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1693</span><span class='mon-meta'> 80%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ quitar <span class='tag tag-dmax'>#DMAX</span> → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1688</span><span class='mon-meta'> 75.6%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_482_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#482 Azelf</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2239</span><span class='mon-meta'> 82.2%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1790</span><span class='mon-meta'> 82.2%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1756</span><span class='mon-meta'> 68.9%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_483_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#483 Dialga</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2858</span><span class='mon-meta'> 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2273</span><span class='mon-meta'> 86.7%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2261</span><span class='mon-meta'> 82.2%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2256</span><span class='mon-meta'> 80%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2232</span><span class='mon-meta'> 73.3%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2183</span><span class='mon-meta'> 55.6%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 <code>Dialga Oscuro 2232 (73.3%)</code> mejora a <code>2183 (55.6% SINFRUST)</code> — opcional <code>#quitarFrust</code> en próximo evento Rocket (si no, <code>tx</code>).</em></div>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_483_origen' data-block='21'>
+          <span class='sp-text'><strong><code>#483 Dialga Origen</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2857</span><span class='mon-meta'> 82.2%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2850</span><span class='mon-meta'> 95.6%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2835</span><span class='mon-meta'> 75.6%</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2256</span><span class='mon-meta'> 71.1%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ shiny repetido → <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_484_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#484 Palkia</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2809</span><span class='mon-meta'> 86.7%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2243</span><span class='mon-meta'> 84.4%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2239</span><span class='mon-meta'> 86.7%</span> <span class='tag tag-dmax'>DMAX</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1449</span><span class='mon-meta'> 80%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_484_origen' data-block='21'>
+          <span class='sp-text'><strong><code>#484 Palkia Origen</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 3325</span><span class='mon-meta'> 88.9%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2343</span><span class='mon-meta'> 93.3%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2317</span><span class='mon-meta'> 84.4%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item is-zero' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_485_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#485 Heatran</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2105</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_486_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#486 Regigigas</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 3070</span><span class='mon-meta'> 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 3036</span><span class='mon-meta'> 77.8%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2451</span><span class='mon-meta'> 88.9%</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1351</span><span class='mon-meta'> 88.9%</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1338</span><span class='mon-meta'> 82.2%</span> <span class='tag tag-blue'>ÉLITE</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 3 <code>#ÉLITE</code> (Agarrón): <code>2451</code> (o <code>1351</code> 15 ATK) titular <code>#ÉLITE</code>; los otros 2 → <code>#ÉLITE #Reserva</code> o <code>#TXC2</code>.</em></div>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_487_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#487 Giratina Modificada</code></strong> <span class='badge-del'>1 tx</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2325</span><span class='mon-meta'> 73.3%</span> <span class='tag tag-blue'>PURIF</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 1915</span><span class='mon-meta'> 91.1%</span> <span class='tag tag-star'>★</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1905</span><span class='mon-meta'> 86.7%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 1902</span><span class='mon-meta'> 88.9%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-tx'><span class='mon-pc'>PC 1813</span><span class='mon-meta'> 48.9%</span> <span class='tag tag-osc'>OSCURO</span> <span>→ <span class='badge-del'>BORRAR (tx)</span> · 48.9% con Frustraci&#243;n (ya tienes Giratina Oscuro #SINFRUST PC 732 y Dex Osc/Pur completa) → BORRAR (tx)</span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 732</span><span class='mon-meta'> 71.1%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_487_origen' data-block='21'>
+          <span class='sp-text'><strong><code>#487 Giratina Origen</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2092</span><span class='mon-meta'> 95.6%</span> <span>→ <strong>poner <span class='tag tag-star'>★</span></strong> · añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2082</span><span class='mon-meta'> 86.7%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2071</span><span class='mon-meta'> 84.4%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2035</span><span class='mon-meta'> 71.1%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_488_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#488 Cresselia</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2005</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-blue'>PURIF</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1906</span><span class='mon-meta'>♀ 64.4%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1604</span><span class='mon-meta'>♀ 88.9%</span> <span class='tag tag-shiny'>SHINY</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+      </li>
+      <li class='sp-item' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_491_normal' data-block='21'>
+          <span class='sp-text'><strong><code>#491 Darkrai</code></strong> <span class='badge-warn'>Ajustar etiquetas</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2586</span><span class='mon-meta'> 75.6%</span> <span class='tag tag-blue'>PURIF</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-warn'><span class='mon-pc'>PC 2097</span><span class='mon-meta'> 84.4%</span> <span>→ Legendario repetido → <span class='tag tag-blue'>#TXC2</span> o <span class='tag tag-blue'>#Reserva</span></span></li>
+          <li class='mon-row k-edit'><span class='mon-pc'>PC 2096</span><span class='mon-meta'> 86.7%</span> <span>→ añadir <span class='tag tag-best'>#BEST</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2068</span><span class='mon-meta'> 75.6%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>SINFRUST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 2030</span><span class='mon-meta'> 60%</span> <span class='tag tag-osc'>OSCURO</span> <span class='tag tag-blue'>FONDO</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>📌 Singular no intercambiable: <code>2586 (PURIF)</code> y <code>2097</code> pasan a <code>tx</code> (ya tienes <code>2096 #BEST</code>, <code>2068 #SINFRUST</code>, <code>2030 #FONDO</code> y Dex Purif completa).</em></div>
+      </li>
+      <li class='sp-item is-zero' data-block='21'>
+        <label class='sp-label'>
+          <input type='checkbox' class='sp-cb' data-key='sp_pc_492_cielo' data-block='21'>
+          <span class='sp-text'><strong><code>#492 Shaymin Cielo</code></strong> <span class='badge-ok'>0 cambios</span></span>
+        </label>
+        <ul class='mon-list'>
+          <li class='mon-row k-ok'><span class='mon-pc'>PC 1572</span><span class='mon-meta'> 91.1%</span> <span class='tag tag-star'>★</span> <span class='tag tag-best'>BEST</span> <span>→ <span class='mon-ok'>✓ OK</span></span></li>
+        </ul>
+        <div class='sp-note'><em>✓ Ambas formas (Tierra y Cielo) ya registradas en Pokédex (se puede cambiar de forma).</em></div>
       </li>
     </ul>
   </div></details>
